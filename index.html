@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e83e83" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="QIRA'ATI - media latihan keterampilan membaca bahasa Arab." />
+  <title>QIRA'ATI | Latihan Maharah Qira'ah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Halaman utama"><span class="brand-mark">ق</span><span><b>QIRA'ATI</b><small>Latihan Maharah Qira'ah</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <button class="nav-link active" data-view="home">Beranda</button>
+      <button class="nav-link" data-view="library">Daftar Bacaan</button>
+      <button class="nav-link" data-view="history">Riwayat Belajar</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false" title="Musik latar (bisa dimatikan)">♫ <span>Musik</span></button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">MEDIA LATIHAN BAHASA ARAB</span>
+          <h1>QIRA'ATI<br><em>قِرَاءَتِي</em></h1>
+          <p>Website latihan membaca dan memahami teks bahasa Arab. Pilih tingkat yang sesuai, baca cerita, lalu kerjakan soal pilihan ganda dengan santai.</p>
+          <button class="primary-btn" id="startBtn">Mulai Latihan <span>←</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-circle"><div class="book">BUKU<br/><span>اقْرَأْ</span></div></div>
+          <span class="spark s1">✦</span><span class="spark s2">✧</span>
+          <span class="float-icon float-book">📖</span><span class="float-icon float-star">⭐</span>
+          <span class="float-icon float-headphones">🎧</span><span class="float-icon float-brain">🧠</span>
+          <span class="float-icon float-trophy">🏆</span>
+          <span class="art-pill">20 TEKS BACAAN</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">📚</span><strong id="totalTexts">20</strong><span>Teks bacaan</span></article>
+        <article class="stat-card"><span class="stat-icon">✍</span><strong>100+</strong><span>Soal latihan</span></article>
+        <article class="stat-card"><span class="stat-icon">▤</span><strong>3</strong><span>Tingkat kesulitan</span></article>
+        <article class="stat-card points-stat"><span class="stat-icon">★</span><strong id="totalPoints">0</strong><span>Poin kumulatif</span></article>
+      </div>
+      <section class="section-block"><div class="section-heading"><div><span class="eyebrow">PILIH TINGKAT KESULITAN</span><h2>Tingkat Pembelajaran</h2></div><button class="text-btn" data-go="library">Lihat semua bacaan →</button></div><div class="level-grid" id="levelCards"></div></section>
+    </section>
+
+    <section id="libraryView" class="view hidden">
+      <div class="page-heading"><span class="eyebrow">MATERI PEMBELAJARAN</span><h1>Daftar Bacaan</h1><p>Pilih salah satu teks untuk mulai membaca dan mengerjakan latihan.</p></div>
+      <div class="filter-row" id="filters"><button class="filter active" data-level="all">Semua</button><button class="filter" data-level="beginner">Mudah</button><button class="filter" data-level="intermediate">Sedang</button><button class="filter" data-level="advanced">Sulit</button></div>
+      <div class="passage-grid" id="passageGrid"></div>
+    </section>
+
+    <section id="readerView" class="view hidden">
+      <button class="back-btn" id="backLibrary">← Kembali ke daftar bacaan</button>
+      <div class="reader-layout">
+        <article class="reading-card">
+          <div class="reading-top"><span class="level-tag" id="readerLevel"></span><span class="reading-number" id="readerNumber"></span></div>
+          <h1 id="readerTitle" dir="rtl"></h1><p id="readerTitleTranslation" class="reader-title-translation"></p>
+          <div class="reading-controls"><label class="toggle-label"><input type="checkbox" id="harakatToggle" checked /> Tampilkan harakat</label><label class="toggle-label"><input type="checkbox" id="vocabToggle" checked /> Tampilkan kosakata</label></div>
+          <div id="themeIllustration" class="theme-illustration"></div>
+          <div class="passage-text" id="passageText" dir="rtl"></div><section class="summary-support"><button type="button" id="summaryToggle" class="summary-toggle">Tampilkan ringkasan bahasa Indonesia</button><div id="passageSummaryBox" class="passage-summary hidden"><strong>Inti cerita dalam bahasa Indonesia</strong><p id="passageSummary"></p></div></section>
+          <section class="vocab-box" id="vocabBox"><h3>Kosakata Penting</h3><div id="vocabList" class="vocab-list"></div></section>
+          <section class="inline-quiz"><div class="inline-quiz-heading"><div><span class="eyebrow">LATIHAN PEMAHAMAN</span><h2>Kerjakan 5 Soal Berikut</h2><p>Setiap jawaban benar bernilai 20 poin.</p></div><span class="answered-pill"><b id="answeredCount">0</b>/5 terjawab</span></div><div id="questions"></div><button class="primary-btn wide" id="submitQuiz">Periksa Semua Jawaban ✓</button></section>
+        </article>
+        <aside class="reading-aside"><h3>Petunjuk</h3><p>1. Baca teks perlahan sampai selesai.<br/>2. Perhatikan tokoh, tempat, waktu, dan alasan.<br/>3. Jawab kelima soal di bawah bacaan.<br/>4. Setiap jawaban benar mendapat 20 poin.<br/>5. Jika sulit, buka ringkasan bahasa Indonesia dan pelajari kosakata penting.</p><div class="aside-rule"></div><span>5 soal · Maksimal 100 poin</span></aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="view hidden">
+      <div class="result-card"><div class="result-badge">✓</div><span class="eyebrow">HASIL LATIHAN</span><h1>Hasil Pengerjaan</h1><div class="score-circle"><strong id="scoreValue">0</strong><span>dari 100</span></div><div class="points-earned">Poin diperoleh: <strong id="earnedPoints">0</strong> · Total kumulatif: <strong id="cumulativePoints">0</strong></div><div class="result-stats"><div><strong id="correctCount">0</strong><span>Jawaban benar</span></div><div><strong id="wrongCount">0</strong><span>Jawaban salah</span></div><div><strong id="percentValue">0%</strong><span>Persentase</span></div></div><p id="resultMessage"></p><div class="review-list" id="reviewList"></div><div class="result-actions"><button class="primary-btn" id="retryBtn">Ulangi Latihan</button><button class="secondary-btn" id="resultLibrary">Pilih Bacaan Lain</button></div></div>
+    </section>
+
+    <section id="historyView" class="view hidden">
+      <div class="page-heading"><span class="eyebrow">CATATAN HASIL</span><h1>Riwayat Belajar</h1><p>Daftar latihan yang sudah kamu selesaikan.</p></div>
+      <div class="history-summary" id="historySummary"></div><div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+  <footer><span>QIRA'ATI | قِرَاءَتِي</span><span>Media latihan Maharah Qira'ah</span></footer>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
